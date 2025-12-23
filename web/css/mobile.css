@@ -1,0 +1,227 @@
+/* Адаптивные стили для мобильных устройств (390px) */
+@media (max-width: 390px) {
+    /* Общие стили */
+    body {
+        font-size: 14px;
+    }
+    
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+        max-width: 100%;
+    }
+    
+    /* Навигация */
+    .navbar-nav {
+        flex-direction: column;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    /* Главная страница */
+    .hero-section {
+        padding: 20px !important;
+        margin-top: 20px;
+    }
+    
+    .slider-container {
+        height: 250px !important;
+        margin-bottom: 20px;
+    }
+    
+    .slider-controls {
+        bottom: 10px;
+    }
+    
+    .slider-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    
+    .display-4 {
+        font-size: 2rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    /* Формы */
+    .login-container,
+    .register-container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+    
+    .form-control {
+        height: 45px;
+        font-size: 14px;
+    }
+    
+    .btn-login,
+    .btn-register {
+        height: 45px;
+        font-size: 14px;
+    }
+    
+    /* Карточки книг */
+    .book-card {
+        margin-bottom: 15px;
+    }
+    
+    .card-header {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .status-badge {
+        padding: 3px 10px;
+        font-size: 11px;
+    }
+    
+    .card-type {
+        padding: 2px 8px;
+        font-size: 11px;
+    }
+    
+    /* Админ панель */
+    .table-responsive {
+        font-size: 12px;
+    }
+    
+    .admin-filter .col-md-4 {
+        margin-bottom: 10px;
+    }
+    
+    /* Кнопки */
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    /* Утилиты */
+    .h2 {
+        font-size: 1.5rem;
+    }
+    
+    .h3 {
+        font-size: 1.3rem;
+    }
+    
+    /* Отступы */
+    .py-4 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+    
+    .mb-4 {
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .mt-4 {
+        margin-top: 1.5rem !important;
+    }
+    
+    /* Сетка */
+    .row {
+        margin-left: -8px;
+        margin-right: -8px;
+    }
+    
+    .col-md-6, .col-lg-4 {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    
+    /* Всплывающие окна */
+    .modal-dialog {
+        margin: 10px;
+    }
+    
+    /* Пагинация */
+    .pagination {
+        font-size: 12px;
+    }
+    
+    .page-link {
+        padding: 5px 10px;
+    }
+    
+    /* Анимации */
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* Иконки */
+    .fas, .far, .fab {
+        font-size: 1.1em;
+    }
+    
+    .feature-icon {
+        font-size: 35px;
+    }
+    
+    /* Адаптивные изображения */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    /* Хедер */
+    header .container {
+        flex-direction: column;
+    }
+    
+    header .navbar-toggler {
+        margin: 10px 0;
+    }
+    
+    /* Улучшения для touch-устройств */
+    button, 
+    a.btn,
+    input[type="submit"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    input, 
+    select, 
+    textarea {
+        font-size: 16px !important; /* Предотвращает zoom в iOS */
+    }
+    
+    /* Скрытие лишних элементов на мобильных */
+    .d-none-mobile {
+        display: none !important;
+    }
+    
+    /* Адаптивные таблицы */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Темная тема для OLED экранов */
+@media (max-width: 390px) and (prefers-color-scheme: dark) {
+    body {
+        background: #121212;
+        color: #e0e0e0;
+    }
+    
+    .card {
+        background: #1e1e1e;
+        color: #e0e0e0;
+    }
+    
+    .form-control {
+        background: #2d2d2d;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+}

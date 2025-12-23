@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Буквоежка - Главная</title>
+    <style>
+        /* Общие стили для мобильных */
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #48bb78;
+            --danger: #f56565;
+            --light: #f7fafc;
+            --dark: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+        
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar-brand {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+        
+        .mobile-menu {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .nav-menu {
+            list-style: none;
+            padding: 15px;
+        }
+        
+        .nav-item {
+            margin-bottom: 10px;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: 12px 15px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Основной контент */
+        .container {
+            padding: 0 15px;
+            max-width: 390px;
+            margin: 0 auto;
+        }
+        
+        /* Слайдер */
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slider-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .card-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 44px;
+            min-width: 44px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        /* Формы */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .form-control.error {
+            border-color: var(--danger);
+            animation: shake 0.5s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Анимации */
+        .animate__fadeIn {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .animate__slideInUp {
+            animation: slideInUp 0.5s ease;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Адаптивные утилиты */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-3 { margin-top: 15px; }
+        .mt-4 { margin-top: 20px; }
+        .mb-3 { margin-bottom: 15px; }
+        .mb-4 { margin-bottom: 20px; }
+        .py-3 { padding-top: 15px; padding-bottom: 15px; }
+        
+        /* Футер */
+        .footer {
+            background: white;
+            padding: 20px 15px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 40px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="#" class="navbar-brand">
+            <i class="fas fa-book"></i>
+            Буквоежка
+        </a>
+        <button class="nav-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+    
+    <!-- Мобильное меню -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-home me-2"></i>Главная
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="mobile_login.html" class="nav-link">
+                    <i class="fas fa-sign-in-alt me-2"></i>Вход
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="mobile_register.html" class="nav-link">
+                    <i class="fas fa-user-plus me-2"></i>Регистрация
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="mobile_cards.html" class="nav-link">
+                    <i class="fas fa-address-card me-2"></i>Мои карточки
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Приветствие -->
+        <section class="card animate__fadeIn">
+            <h1 class="card-title">Добро пожаловать в Буквоежку!</h1>
+            <p class="card-text">
+                Платформа для обмена книгами между читателями. 
+                Находите новые книги и делитесь своими.
+            </p>
+            <div class="mt-4">
+                <a href="mobile_register.html" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus me-2"></i>Начать обмен
+                </a>
+            </div>
+        </section>
+        
+        <!-- Слайдер -->
+        <section class="slider" id="slider">
+            <div class="slider-track" id="sliderTrack">
+                <div class="slide">
+                    <img src="/images/slider/book1-mobile.jpg" alt="Классика">
+                    <div class="slide-content">
+                        <h3>Классическая литература</h3>
+                        <p>Вечная классика для всех поколений</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="/images/slider/book2-mobile.jpg" alt="Бестселлеры">
+                    <div class="slide-content">
+                        <h3>Современные бестселлеры</h3>
+                        <p>Новинки и популярные книги</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="/images/slider/book3-mobile.jpg" alt="Наука">
+                    <div class="slide-content">
+                        <h3>Научная литература</h3>
+                        <p>Книги для образования и развития</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="/images/slider/book4-mobile.jpg" alt="Детские">
+                    <div class="slide-content">
+                        <h3>Детские книги</h3>
+                        <p>Литература для юных читателей</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <button class="slider-btn" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-btn" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+        
+        <!-- Особенности -->
+        <section class="card animate__slideInUp">
+            <h2 class="card-title text-center">Почему Буквоежка?</h2>
+            
+            <div class="mt-4">
+                <div class="feature mb-3">
+                    <h4><i class="fas fa-exchange-alt text-primary me-2"></i>Бесплатный обмен</h4>
+                    <p class="card-text">Обменивайтесь книгами без комиссий и платежей</p>
+                </div>
+                
+                <div class="feature mb-3">
+                    <h4><i class="fas fa-shield-alt text-success me-2"></i>Безопасность</h4>
+                    <p class="card-text">Все карточки проверяются администрацией</p>
+                </div>
+                
+                <div class="feature mb-3">
+                    <h4><i class="fas fa-mobile-alt text-info me-2"></i>Мобильный доступ</h4>
+                    <p class="card-text">Удобный интерфейс для смартфонов и планшетов</p>
+                </div>
+                
+                <div class="feature">
+                    <h4><i class="fas fa-search text-warning me-2"></i>Умный поиск</h4>
+                    <p class="card-text">Находите книги по автору, жанру или году</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Призыв к действию -->
+        <section class="card text-center">
+            <h2 class="card-title">Присоединяйтесь к сообществу!</h2>
+            <p class="card-text mb-4">
+                Уже более 1000 читателей обмениваются книгами на нашей платформе
+            </p>
+            <div class="d-flex gap-2">
+                <a href="mobile_login.html" class="btn" style="flex: 1;">
+                    <i class="fas fa-sign-in-alt me-2"></i>Вход
+                </a>
+                <a href="mobile_register.html" class="btn btn-primary" style="flex: 1;">
+                    <i class="fas fa-user-plus me-2"></i>Регистрация
+                </a>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Футер -->
+    <footer class="footer">
+        <p>&copy; 2024 Буквоежка. Все права защищены.</p>
+        <p class="mt-2">Адаптировано для мобильных устройств</p>
+    </footer>
+    
+    <!-- Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    
+    <script>
+        // Мобильное меню
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+        
+        // Закрытие меню при клике вне его
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                mobileMenu.classList.remove('active');
+            }
+        });
+        
+        // Слайдер
+        const sliderTrack = document.getElementById('sliderTrack');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        let currentSlide = 0;
+        const slideWidth = 100; // 100% ширины контейнера
+        
+        function updateSlider() {
+            sliderTrack.style.transform = `translateX(-${currentSlide * slideWidth}%)`;
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlider();
+        }
+        
+        // Автопрокрутка слайдера
+        let slideInterval = setInterval(nextSlide, 2000);
+        
+        // Остановка автопрокрутки при наведении
+        sliderTrack.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        sliderTrack.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 2000);
+        });
+        
+        // Управление кнопками
+        nextBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            nextSlide();
+            slideInterval = setInterval(nextSlide, 2000);
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            clearInterval(slideInterval);
+            prevSlide();
+            slideInterval = setInterval(nextSlide, 2000);
+        });
+        
+        // Валидация форм (пример)
+        function validateForm(form) {
+            let isValid = true;
+            const inputs = form.querySelectorAll('input[required]');
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('error');
+                    
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'error-message';
+                    errorDiv.textContent = 'Это поле обязательно для заполнения';
+                    input.parentNode.appendChild(errorDiv);
+                    
+                    // Удаление сообщения об ошибке при вводе
+                    input.addEventListener('input', function() {
+                        if (this.value.trim()) {
+                            this.classList.remove('error');
+                            const errorMsg = this.parentNode.querySelector('.error-message');
+                            if (errorMsg) errorMsg.remove();
+                        }
+                    }, { once: true });
+                }
+            });
+            
+            if (!isValid) {
+                form.style.animation = 'none';
+                setTimeout(() => {
+                    form.style.animation = 'shake 0.5s ease';
+                }, 10);
+            }
+            
+            return isValid;
+        }
+        
+        // Пример использования валидации
+        document.addEventListener('DOMContentLoaded', () => {
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => {
+                form.addEventListener('submit', (e) => {
+                    if (!validateForm(form)) {
+                        e.preventDefault();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
